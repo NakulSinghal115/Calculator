@@ -1,0 +1,108 @@
+:root {
+  --bg-start: #111827;
+  --bg-end: #1f2937;
+  --panel: rgba(17, 24, 39, 0.78);
+  --panel-border: rgba(148, 163, 184, 0.2);
+  --screen: #f8fafc;
+  --screen-text: #0f172a;
+  --button: #e2e8f0;
+  --button-text: #0f172a;
+  --operator: #f59e0b;
+  --operator-text: #fff;
+  --equals: #22c55e;
+  --equals-text: #052e16;
+  --shadow: rgba(15, 23, 42, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: var(--screen);
+}
+
+.calculator {
+  width: min(92vw, 420px);
+  padding: 24px 18px 18px;
+  border-radius: 26px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 24px 60px var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.calculator__display {
+  min-height: 110px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 18px 16px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: var(--screen);
+  color: var(--screen-text);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.calculator__keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 16px;
+  min-height: 68px;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+}
+
+.btn:hover {
+  filter: brightness(0.96);
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn--operator {
+  background: var(--operator);
+  color: var(--operator-text);
+}
+
+.btn--equals {
+  background: var(--equals);
+  color: var(--equals-text);
+}
+
+.btn--wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 420px) {
+  .calculator {
+    padding: 18px 12px 12px;
+  }
+
+  .btn {
+    min-height: 58px;
+    font-size: 1.3rem;
+  }
+}
